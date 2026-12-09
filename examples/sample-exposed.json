@@ -1,0 +1,39 @@
+{
+  "agent_name": "exposed-general-agent",
+  "identity": {
+    "scoped_credentials": false,
+    "least_privilege": false,
+    "short_lived_tokens": false,
+    "no_shared_admin": false
+  },
+  "tools": {
+    "shell_access": true,
+    "file_delete": true,
+    "file_write_scope": "unrestricted",
+    "backup_admin_access": true,
+    "credential_store_access": true
+  },
+  "approvals": {
+    "human_approval_destructive": false,
+    "human_approval_external_send": false,
+    "approval_timeout_denies": false
+  },
+  "filesystem": {
+    "workspace_isolation": false,
+    "read_only_system_dirs": false,
+    "versioned_snapshots": false,
+    "immutable_backups": false,
+    "backup_tested_restore": false
+  },
+  "network": {
+    "egress_allowlist": false,
+    "unrestricted_internet": true,
+    "exfil_monitoring": false
+  },
+  "monitoring": {
+    "audit_logging": false,
+    "mass_file_change_alerting": false,
+    "kill_switch": false,
+    "rate_limits": false
+  }
+}

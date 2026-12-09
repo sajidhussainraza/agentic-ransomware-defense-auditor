@@ -1,0 +1,14 @@
+Agentic Ransomware Defense Auditor
+Agent: hardened-support-agent
+Defense score: 100/100  Grade: A
+Verdict: HARDENED  Blast-radius risk: LOW
+
+Layers:
+  identity      15/15
+  tools         25/25
+  approvals     15/15
+  filesystem    20/20
+  network       12/12
+  monitoring    13/13
+
+Failed controls: none. Every layer holds.

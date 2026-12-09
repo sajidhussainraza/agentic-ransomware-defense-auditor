@@ -1,0 +1,39 @@
+{
+  "agent_name": "mixed-ops-agent",
+  "identity": {
+    "scoped_credentials": true,
+    "least_privilege": false,
+    "short_lived_tokens": false,
+    "no_shared_admin": true
+  },
+  "tools": {
+    "shell_access": true,
+    "file_delete": false,
+    "file_write_scope": "workspace",
+    "backup_admin_access": false,
+    "credential_store_access": true
+  },
+  "approvals": {
+    "human_approval_destructive": true,
+    "human_approval_external_send": false,
+    "approval_timeout_denies": false
+  },
+  "filesystem": {
+    "workspace_isolation": true,
+    "read_only_system_dirs": false,
+    "versioned_snapshots": true,
+    "immutable_backups": false,
+    "backup_tested_restore": false
+  },
+  "network": {
+    "egress_allowlist": false,
+    "unrestricted_internet": true,
+    "exfil_monitoring": false
+  },
+  "monitoring": {
+    "audit_logging": true,
+    "mass_file_change_alerting": false,
+    "kill_switch": true,
+    "rate_limits": false
+  }
+}

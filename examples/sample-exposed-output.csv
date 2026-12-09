@@ -1,0 +1,25 @@
+control_id,layer,title,weight,passed,earned,mitre,recommendation
+ID-01,identity,Agent uses its own scoped credentials,5,false,0,T1078 Valid Accounts,Give the agent a dedicated identity scoped to its task.
+ID-02,identity,Least-privilege permissions,5,false,0,T1078 Valid Accounts,Remove every permission the task does not need.
+ID-03,identity,Short-lived tokens,3,false,0,T1528 Steal Application Access Token,"Expire agent tokens in minutes, not days."
+ID-04,identity,No shared admin account,2,false,0,T1078.002 Domain Accounts,Never run the agent as a shared administrator.
+TL-01,tools,No shell access,7,false,0,T1059 Command and Scripting Interpreter,"Remove the shell tool, or allowlist exact commands."
+TL-02,tools,No file-delete tool,5,false,0,T1485 Data Destruction,Replace delete with move-to-quarantine.
+TL-03,tools,File writes confined to a workspace,6,false,0,T1486 Data Encrypted for Impact,Confine writes to one workspace directory.
+TL-04,tools,No backup-admin access,4,false,0,T1490 Inhibit System Recovery,Keep backup administration out of the agent's reach.
+TL-05,tools,No credential-store access,3,false,0,T1552 Unsecured Credentials,Keep secrets in a broker the agent cannot read.
+AP-01,approvals,Human approval for destructive actions,7,false,0,T1485 Data Destruction,"Require a human yes before delete, overwrite or encrypt-like bulk change."
+AP-02,approvals,Human approval for external sends,4,false,0,T1567 Exfiltration Over Web Service,Require a human yes before data leaves the boundary.
+AP-03,approvals,Approval timeout fails closed,4,false,0,T1204 User Execution,"A timed-out approval must deny, never proceed."
+FS-01,filesystem,Workspace isolation,5,false,0,T1486 Data Encrypted for Impact,Run the agent in a sandbox with only its workspace mounted.
+FS-02,filesystem,System directories read-only,3,false,0,T1490 Inhibit System Recovery,Mount system and recovery paths read-only.
+FS-03,filesystem,Versioned snapshots,4,false,0,T1490 Inhibit System Recovery,Snapshot the workspace so bulk change can be rolled back.
+FS-04,filesystem,Immutable backups,5,false,0,T1490 Inhibit System Recovery,Keep backups the agent identity cannot modify or delete.
+FS-05,filesystem,Restore tested,3,false,0,T1490 Inhibit System Recovery,"Test a restore; an untested backup is a hope, not a control."
+NW-01,network,Egress allowlist,5,false,0,T1567 Exfiltration Over Web Service,"Allow only named destinations, deny the rest."
+NW-02,network,No unrestricted internet,4,false,0,T1105 Ingress Tool Transfer,Remove open internet access from the agent runtime.
+NW-03,network,Exfiltration monitoring,3,false,0,T1048 Exfiltration Over Alternative Protocol,Alert on unusual outbound volume or destinations.
+MN-01,monitoring,Audit logging of every tool call,4,false,0,T1070 Indicator Removal,Log every tool call somewhere the agent cannot edit.
+MN-02,monitoring,Alerting on mass file change,4,false,0,T1486 Data Encrypted for Impact,Alert when file-change rate crosses a threshold.
+MN-03,monitoring,Kill switch,3,false,0,T1489 Service Stop,Keep a one-action way to stop the agent and revoke its tokens.
+MN-04,monitoring,Rate limits on tool calls,2,false,0,T1499 Endpoint Denial of Service,Cap tool calls per minute so bulk abuse is slow and visible.

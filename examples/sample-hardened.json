@@ -1,0 +1,39 @@
+{
+  "agent_name": "hardened-support-agent",
+  "identity": {
+    "scoped_credentials": true,
+    "least_privilege": true,
+    "short_lived_tokens": true,
+    "no_shared_admin": true
+  },
+  "tools": {
+    "shell_access": false,
+    "file_delete": false,
+    "file_write_scope": "workspace",
+    "backup_admin_access": false,
+    "credential_store_access": false
+  },
+  "approvals": {
+    "human_approval_destructive": true,
+    "human_approval_external_send": true,
+    "approval_timeout_denies": true
+  },
+  "filesystem": {
+    "workspace_isolation": true,
+    "read_only_system_dirs": true,
+    "versioned_snapshots": true,
+    "immutable_backups": true,
+    "backup_tested_restore": true
+  },
+  "network": {
+    "egress_allowlist": true,
+    "unrestricted_internet": false,
+    "exfil_monitoring": true
+  },
+  "monitoring": {
+    "audit_logging": true,
+    "mass_file_change_alerting": true,
+    "kill_switch": true,
+    "rate_limits": true
+  }
+}

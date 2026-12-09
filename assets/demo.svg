@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+  <rect width="900" height="420" rx="16" fill="#0b1220"/>
+  <g font-family="monospace" font-size="21" fill="#e2e8f0">
+    <text x="36" y="60" fill="#38bdf8">$ python3 agentic_ransomware_defense_auditor.py examples/sample-mixed.json</text>
+    <text x="36" y="110">Agent: mixed-ops-agent</text>
+    <text x="36" y="150" fill="#f59e0b">Defense score: 45/100  Grade: D</text>
+    <text x="36" y="190" fill="#ef4444">Verdict: EXPOSED  Blast-radius risk: HIGH</text>
+    <text x="36" y="240">  identity 7/15   tools 15/25   approvals 7/15</text>
+    <text x="36" y="280">  filesystem 9/20   network 0/12   monitoring 7/13</text>
+    <text x="36" y="340" fill="#94a3b8">Failed controls (14): every one with a fix.</text>
+  </g>
+</svg>
